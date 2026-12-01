@@ -2,15 +2,265 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Evaluating Ambient Clinical Intelligence</title>
-<!-- The site root forwards to the current version. To publish a new version,
-     change the folder name below in all three places. -->
-<link rel="canonical" href="v4/">
-<meta http-equiv="refresh" content="0; url=v4/">
-<script>window.location.replace('v4/' + window.location.hash);</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Regenstrief Clinical AI Advisory Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a services pitch in the ACI evidence-review house style
+   IDEA an evidence ledger: fifty years of proving clinical software, with AI as the next entry
+   PICTURE an evenly spaced milestone line 1972-2026, ending on the ambient AI evidence review
+   COLOUR ACI paper ground, slate ink, Regenstrief cyan leading, deep blue supporting
+   TYPE Plus Jakarta Sans (ACI's Averta fallback) display + text, JetBrains Mono for years
+   LAYOUT laptop: masthead, hero title left with byline column right, timeline full width beneath; phone: stacked, timeline vertical */
+:root{color-scheme:light dark;--paper:light-dark(#f7f9f9,#0f1a21);--paper-2:light-dark(#ededed,#16242d);--ink:light-dark(#323c43,#e6edf0);--ink-2:light-dark(#343e48,#cbd6db);--ink-3:light-dark(#5b6268,#9aa8b0);--ink-4:light-dark(#8f969b,#6d7c85);--rule:light-dark(#c1c1c1,#2c3d48);--strong:light-dark(#323c43,#8fa3ae);--accent:light-dark(#0b8fbd,#3cc0ec);--deep:light-dark(#0e5088,#7fb6e6);--soft:light-dark(#dbf1f9,#123241)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:var(--paper);color:var(--ink);font:17px/1.55 'Plus Jakarta Sans',Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+.gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.mono{font-family:'JetBrains Mono',monospace}
+.masthead{border-bottom:1px solid var(--strong);padding-block:16px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px}
+.mark{width:34px;height:34px;flex-shrink:0;background:url('data:image/png;base64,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') center/contain no-repeat}
+.mtitle{font-size:20px;font-weight:500;font-style:italic;color:var(--ink-2)}
+.mmeta{font-size:13px;color:var(--ink-3);display:flex;gap:12px;align-items:center}
+.draft{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--accent);border:1px solid var(--accent);padding:2px 7px}
+.hero{padding-block:clamp(32px,5vw,64px) 24px;border-bottom:1px solid var(--strong)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:end}
+h1{font-size:clamp(38px,5.4vw,60px);font-weight:400;line-height:1.04;letter-spacing:-.022em}
+h1 em{font-style:italic;font-weight:500}
+.lede{font-size:clamp(18px,2vw,21px);line-height:1.5;font-weight:300;color:var(--ink-2);max-width:720px;margin-top:22px}
+.byline{border-left:1px solid var(--rule);padding-left:24px;display:grid;gap:14px;font-size:15px}
+.byline .k{font-size:12px;color:var(--ink-4)}
+.byline .v{font-style:italic;color:var(--ink)}
+.tl{margin-top:40px}
+.cols{list-style:none;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0 18px}
+.cols li{border-top:2px solid var(--strong);padding-top:20px;position:relative}
+.cols li::before{content:'';position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--deep);border:2px solid var(--paper)}
+.cols li+li{margin-left:-18px;padding-left:18px}
+.cols li+li::before{left:18px}
+.cols .y{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--ink-3)}
+.cols .t{font-size:16px;font-weight:500;line-height:1.25;margin-top:2px}
+.cols .s{font-size:14px;color:var(--ink-3);margin-top:4px;line-height:1.35}
+.cols li.gap{border-top-style:dashed}
+.cols li.ai{border-top-color:var(--accent)}
+.cols li.ai::before{background:var(--paper);border:3px solid var(--accent);width:16px;height:16px;top:-9px}
+.cols li.ai .t,.cols li.ai .y{color:var(--accent);font-weight:600}
+@media(max-width:1000px){.cols{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 18px}}
+@media(max-width:600px){.cols{grid-template-columns:1fr;gap:0;border-left:2px solid var(--strong);margin-left:7px}.cols li,.cols li+li{border-top:none;margin-left:0;padding:10px 0 12px 22px}.cols li::before,.cols li+li::before{left:-9px;top:14px}.cols li.ai::before{left:-10px;top:13px}}
+.figcap{font-size:14px;color:var(--ink-3);font-style:italic;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));border-bottom:1px solid var(--strong)}
+.stat{padding:22px 20px;border-right:1px solid var(--rule)}
+.stat:last-child{border-right:none}
+.num{font-size:clamp(34px,3.6vw,42px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.num small{font-size:16px;color:var(--ink-3);font-style:italic;margin-left:4px}
+.slab{font-size:13px;color:var(--ink-3);margin-top:8px;line-height:1.4}
+.mchart{margin-top:12px;display:grid;gap:6px}
+.mrow{display:grid;grid-template-columns:1fr 44px;align-items:center;gap:8px;font-size:11px;color:var(--ink-3)}
+.mtrack{height:7px;background:var(--paper-2);position:relative;overflow:hidden}
+.mfill{height:100%;background:var(--accent)}
+.mfill.muted{background:var(--rule)}
+.mfill.deep{background:var(--deep)}
+.mfill.saved{position:absolute;right:0;top:0;height:100%;background:color-mix(in srgb,var(--accent) 28%,transparent);border-left:2px solid var(--accent)}
+.mval{font-family:'JetBrains Mono',monospace;font-size:11px;text-align:right;color:var(--ink-2)}
+.mpillars{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:14px}
+.mpillar{height:14px;border:1px solid var(--rule);background:var(--paper-2)}
+.mpillar.hi{background:var(--accent);border-color:var(--accent)}
+.mcap{font-size:11px;color:var(--ink-4);margin-top:3px;display:flex;justify-content:space-between}
+section{padding-block:clamp(40px,5vw,72px)}
+.shead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--strong);padding-bottom:10px;margin-bottom:28px;flex-wrap:wrap}
+h2{font-size:clamp(28px,3.4vw,38px);font-weight:400;line-height:1.1;letter-spacing:-.015em}
+h2 em{font-style:italic}
+.shead span{font-size:14px;color:var(--ink-3)}
+.feature{display:grid;grid-template-columns:2fr 1fr;gap:56px;align-items:start}
+.body p{margin-bottom:14px;color:var(--ink-2)}
+.body p:first-child{color:var(--ink);font-size:18px}
+.aside{border-left:3px solid var(--accent);padding:8px 0 8px 20px;font-style:italic;color:var(--ink-2);line-height:1.5}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.card{border:1px solid var(--strong);padding:28px 26px 26px;position:relative;background:var(--paper)}
+.card .n{position:absolute;top:18px;right:22px;font-style:italic;font-size:40px;font-weight:300;color:var(--accent);line-height:1}
+.card h3{font-size:23px;font-weight:500;line-height:1.2;margin:4px 48px 12px 0}
+.card p{font-size:15px;color:var(--ink-3);line-height:1.55}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{text-align:left;font-size:13px;font-weight:600;color:var(--ink-3);padding:10px 16px 10px 0;border-bottom:1px solid var(--strong)}
+td{padding:16px 16px 16px 0;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink-2)}
+td:first-child{font-style:italic;color:var(--ink);font-size:18px;white-space:nowrap;width:200px}
+.rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.row{display:grid;grid-template-columns:28px 1fr;gap:14px;padding:16px 0;border-bottom:1px dotted var(--rule)}
+.row .i{font-family:'JetBrains Mono',monospace;color:var(--accent);font-size:14px;padding-top:2px}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:8px}
+.step{border:1px solid var(--rule);padding:20px;position:relative}
+.step+.step::before{content:'→';position:absolute;left:-22px;top:50%;transform:translateY(-50%);color:var(--ink-3);font-family:'JetBrains Mono',monospace}
+.step .k{font-size:13px;font-weight:600;color:var(--accent)}
+.step h4{font-size:19px;font-weight:500;margin:6px 0 8px}
+.step p{font-size:15px;color:var(--ink-3)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.card ul{margin-top:14px;padding-left:18px;font-size:15px;color:var(--ink-2);line-height:1.5}
+.card li{margin-bottom:4px}
+.cta{background:var(--soft);border-top:1px solid var(--strong);border-bottom:1px solid var(--strong)}
+.cta-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:48px;align-items:center}
+.cta h2{margin-bottom:12px}
+.contact{border:1px solid var(--strong);background:var(--paper);padding:24px}
+.contact .who{font-size:19px;font-weight:500}
+.contact .role{font-size:14px;color:var(--ink-3);margin-bottom:14px}
+.btn{display:inline-block;background:var(--deep);color:var(--paper);text-decoration:none;font-weight:600;font-size:15px;padding:12px 18px;margin-top:6px}
+.btn:hover{background:var(--accent)}
+footer{padding-block:32px 40px;font-size:13px;color:var(--ink-3)}
+footer ol{padding-left:18px;columns:2;column-gap:40px;margin-top:10px}
+footer li{margin-bottom:6px;break-inside:avoid}
+.note{border-top:1px solid var(--rule);margin-top:20px;padding-top:14px}
+@media(max-width:1100px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.hero-grid,.feature,.cta-grid{grid-template-columns:1fr;gap:28px}.byline{border-left:none;border-top:1px solid var(--rule);padding:18px 0 0;grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:1fr}.rows{grid-template-columns:1fr}footer ol{columns:1}}
+@media(max-width:720px){.flow{grid-template-columns:1fr;gap:22px}.step+.step::before{content:'↓';left:50%;top:-20px;transform:translateX(-50%)}.stat{border-right:none;border-bottom:1px solid var(--rule)}td:first-child{white-space:normal;width:auto}.mmeta .sep{display:none}}
+@media(max-width:600px){.grid4{grid-template-columns:1fr}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--rule)}.stack td{border:none;padding:4px 0}.byline{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-<p>This review has moved to <a href="v4/">the current version</a>.</p>
+<header class="gut"><div class="wrap masthead">
+  <div class="brand"><div class="mark" role="img" aria-label="Regenstrief Institute"></div><div class="mtitle">Clinical AI Advisory Services</div></div>
+  <div class="mmeta"><span>Regenstrief Institute</span><span class="sep">·</span><span>Concept, Dec 2026</span><span class="draft">DRAFT</span></div>
+</div></header>
+
+<div class="hero gut"><div class="wrap">
+  <div class="hero-grid">
+    <div>
+      <h1>An independent partner for your <em>healthcare AI</em> decisions.</h1>
+      <p class="lede">Every week, someone is pitching your organization a new AI tool and asking you to make big calls faster than anyone can tell if it actually works. Most of the proof you're shown comes from the company selling it, tested on someone else's patients. Regenstrief sits on your side of the table. We're the nonprofit research team that helped create modern electronic medical records and test whether they truly improve care, with no product to sell.</p>
+    </div>
+    <div class="byline">
+      <div><div class="k">Who we are</div><div class="v">Regenstrief Institute, an independent nonprofit research organization</div></div>
+      <div><div class="k">Who we help</div><div class="v">Hospital and health system leaders navigating AI</div></div>
+      <div><div class="k">How we work</div><div class="v">From a single vendor decision to ongoing guidance</div></div>
+      <div><div class="k">Where we are</div><div class="v">Indianapolis, working with health systems everywhere (with deep Indiana health data when local testing helps)</div></div>
+    </div>
+  </div>
+  <div class="tl"><ol class="cols" aria-label="Regenstrief milestones, 1972 to 2026"><li class=""><div class="y">1972</div><div class="t">Electronic medical records</div><div class="s">One of the world&#x27;s first electronic medical record systems, built for a busy Indianapolis hospital</div></li><li class=""><div class="y">1976</div><div class="t">Clinical decision alerts</div><div class="s">First rigorous test proving computer reminders help doctors catch more care needs (<em>NEJM</em>)</div></li><li class=""><div class="y">1993</div><div class="t">Digital hospital order entry</div><div class="s">Proved computer-based ordering cut hospital charges by 12.7% (<em>JAMA</em>)</div></li><li class=""><div class="y">1994</div><div class="t">Regional record sharing</div><div class="s">Built the first citywide network letting competing hospitals share patient records</div></li><li class=""><div class="y">2010</div><div class="t">National health data standards</div><div class="s">Federal rules adopted Regenstrief&#x27;s LOINC coding system so U.S. hospitals could share data</div></li><li class=""><div class="y">2014</div><div class="t">Automated patient screening</div><div class="s">Proved waiting-room digital screening and decision aids caught far more childhood health risks (<em>JAMA Pediatrics</em>)</div></li><li class=""><div class="y">2019</div><div class="t">Predictive risk tools in clinics</div><div class="s">Built and tested machine learning in primary care to flag patients needing support, boosting referrals and follow-through (<em>Am J Prev Med</em>)</div></li><li class="ai"><div class="y">2026</div><div class="t">AI medical scribes</div><div class="s">Built a clear, independent yardstick for judging whether AI note-taking tools actually deliver</div></li></ol></div>
+  <p class="figcap">Fifty years of creating new healthcare technology categories and proving whether they actually work, now focused on AI.</p>
+</div></div>
+
+<div class="stats gut">
+  <div class="stat">
+    <div class="num">51<small>vs 22%</small></div>
+    <div class="mchart" aria-hidden="true">
+      <div class="mrow"><div class="mtrack"><div class="mfill" style="width:51%"></div></div><div class="mval">51%</div></div>
+      <div class="mrow"><div class="mtrack"><div class="mfill muted" style="width:22%"></div></div><div class="mval">22%</div></div>
+    </div>
+    <div class="slab">Recommended care steps doctors completed with computer reminders vs. without (<em>NEJM</em>, 1976)<sup>1</sup></div>
+  </div>
+  <div class="stat">
+    <div class="num">$887</div>
+    <div class="mchart" aria-hidden="true">
+      <div class="mrow"><div class="mtrack"><div class="mfill deep" style="width:87.3%"></div><div class="mfill saved" style="width:12.7%"></div></div><div class="mval">-12.7%</div></div>
+    </div>
+    <div class="mcap" aria-hidden="true"><span>With digital ordering</span><span>Charges saved</span></div>
+    <div class="slab">Lower hospital charges per stay with digital ordering, in a 5,219-patient study (<em>JAMA</em>, 1993)<sup>2</sup></div>
+  </div>
+  <div class="stat">
+    <div class="num">36<small>vs 0.8%</small></div>
+    <div class="mchart" aria-hidden="true">
+      <div class="mrow"><div class="mtrack"><div class="mfill" style="width:36%"></div></div><div class="mval">36%</div></div>
+      <div class="mrow"><div class="mtrack"><div class="mfill muted" style="width:1.5%"></div></div><div class="mval">0.8%</div></div>
+    </div>
+    <div class="slab">Eligible hospital patients who received a pneumonia vaccine with computer reminders vs. without (<em>NEJM</em>, 2001)<sup>3</sup></div>
+  </div>
+  <div class="stat">
+    <div class="num">1 of 4</div>
+    <div class="mpillars" aria-hidden="true"><div class="mpillar hi"></div><div class="mpillar"></div><div class="mpillar"></div><div class="mpillar"></div></div>
+    <div class="mcap" aria-hidden="true"><span>Regenstrief</span><span>3 other U.S. centers</span></div>
+    <div class="slab">Benchmark institutions named in a landmark RAND review that produced a quarter of all evidence proving healthcare technology works (2006)<sup>4</sup></div>
+  </div>
+</div>
+
+<section class="gut"><div class="wrap feature">
+  <div class="body">
+    <p>AI note-taking tools, early-warning alerts for sick patients, automated patient replies, insurance approvals: new AI pitches now land on leadership desks every month. The results vendors show are rarely tested on patients like yours, or in hospitals staffed like yours. Meanwhile, the people inside your organization asked to vet these tools are usually squeezing it in on top of an already full-time job.</p>
+    <p>States are starting to take notice. Utah now requires hospitals testing new healthcare AI through its state program to pair each pilot with an independent outside reviewer.<sup>5</sup> Most health systems have no rule like that, and no independent team to turn to.</p>
+    <p>The gap today is not access to AI. It is independent expertise on the buyer's side of the table. That is what we offer.</p>
+  </div>
+  <aside class="aside">Twenty years ago, the big question in healthcare technology was whether tools proven at a handful of top research centers would actually work in everyday hospitals. Today, every health system is asking the exact same question about AI.</aside>
+</div></section>
+
+<section class="gut" style="padding-top:0"><div class="wrap">
+  <div class="shead"><h2>What we <em>do</em>.</h2><span>Four services, used alone or together</span></div>
+  <div class="grid4">
+    <div class="card"><div class="n">01</div><h3>Planning &amp; oversight</h3><p>Decide where AI is actually worth using, and set clear ground rules to keep it safe.</p><ul><li>Sorting out which AI ideas are worth pursuing first</li><li>Setting up a practical review process for new tools</li><li>Plain-English policies and briefings for leaders and your board</li></ul></div>
+    <div class="card"><div class="n">02</div><h3>Choosing vendors</h3><p>Pick tools based on real evidence, not polished sales demos.</p><ul><li>Honest summaries of what the research actually shows</li><li>Clear questions and must-haves to ask vendors before you buy</li><li>Side-by-side comparisons and performance guarantees for your contract</li></ul></div>
+    <div class="card"><div class="n">03</div><h3>Real-world testing</h3><p>Find out whether a tool actually works for your patients and your staff.</p><ul><li>Testing a tool on your own data before turning it on</li><li>Designing fair, practical pilots that give clear answers</li><li>Measuring the real impact on care, staff time, and costs</li></ul></div>
+    <div class="card"><div class="n">04</div><h3>Watching it after launch</h3><p>Make sure a tool keeps working as patients change and vendors push updates.</p><ul><li>Spotting early signs when accuracy starts to slip</li><li>Checking for safety issues or uneven care across patient groups</li><li>Clear facts to help you decide whether to renew, expand, or walk away</li></ul></div>
+  </div>
+</div></section>
+
+<section class="gut" style="padding-top:0"><div class="wrap">
+  <div class="shead"><h2>How it works, <em>in practice</em>.</h2><span>"Should we roll out AI note-taking across our whole health system, and which vendor should we pick?"</span></div>
+  <div class="flow">
+    <div class="step"><div class="k">Weeks 1 to 4</div><h4>Set clear goals</h4><p>We walk through what the real research shows using our <a href="./measures/">AI scribe evidence review</a>, and agree with your leaders on what success looks like for clinicians, patients, and the budget.</p></div>
+    <div class="step"><div class="k">During the pilot</div><h4>Test them side by side</h4><p>We run a fair, agreed-upon test of two products across several of your clinics, measuring note quality, time saved, staff burnout, and patient experience.</p></div>
+    <div class="step"><div class="k">Time to decide</div><h4>Make the call and keep watch</h4><p>You get a plain-English recommendation for leadership and the board, performance guarantees to put in the vendor contract, and a simple plan to track results through the first year.</p></div>
+  </div>
+  <p class="figcap" style="margin-top:16px">Timelines vary. Every project is tailored to the decision in front of you.</p>
+</div></section>
+
+<section class="gut" style="padding-top:0"><div class="wrap">
+  <div class="shead"><h2>Ways to <em>work with us</em>.</h2><span>Sized to fit the question in front of you</span></div>
+  <div class="grid3">
+    <div class="card"><div class="n">A</div><h3>A single decision</h3><p>One tough question, one clear answer. Which AI note-taking tool to buy, whether an early-warning alert is safe to turn on, or whether a contract is worth renewing.</p></div>
+    <div class="card"><div class="n">B</div><h3>A structured pilot</h3><p>A carefully designed real-world test using the same rigor we bring to medical journals. The results belong to you, with the option to publish what we learn together.</p></div>
+    <div class="card"><div class="n">C</div><h3>An ongoing partner</h3><p>An independent voice at the table whenever new AI pitches arrive, plus a yearly check-in on every AI tool your organization already uses.</p></div>
+  </div>
+</div></section>
+
+<section class="gut" style="padding-top:0"><div class="wrap">
+  <div class="shead"><h2>Why <em>Regenstrief</em>.</h2><span>What consulting firms and vendor sales decks can't offer</span></div>
+  <div class="grid3">
+    <div class="card"><div class="n">01</div><h3>Scientists, not sellers</h3><p>We have been rigorously testing healthcare software since 1976. We know how to tell a tool that genuinely improves care from one that just gives a great demo, and we share the honest tradeoffs either way.</p></div>
+    <div class="card"><div class="n">02</div><h3>We built the category</h3><p>Our teams created one of the world's first electronic medical records, the first citywide record-sharing network, and the national coding standard hospitals rely on today. We know all the ways software can stumble in busy clinics and hospitals, because we have watched it happen for decades.</p></div>
+    <div class="card"><div class="n">03</div><h3>Real-world data when it helps</h3><p>For Indiana health systems, we can use the Indiana Network for Patient Care to test an AI tool on patients like yours and track what happens even when they visit another hospital. More than 40% of Indiana emergency room visits involve records spread across more than one health system.<sup>6</sup></p></div>
+  </div>
+</div></section>
+
+<section class="gut" style="padding-top:0"><div class="wrap">
+  <div class="shead"><h2>Our <em>independence</em> commitments.</h2><span>Trust is the whole point</span></div>
+  <div class="rows">
+    <div class="row"><span class="i">i.</span><div>We work for you, not the vendors. Before we start any project, we disclose any outside relationships up front.</div></div>
+    <div class="row"><span class="i">ii.</span><div>We never evaluate a tool our team helped build or is paid to promote.</div></div>
+    <div class="row"><span class="i">iii.</span><div>We agree up front on how we will test a tool and what success looks like, before any results come in.</div></div>
+    <div class="row"><span class="i">iv.</span><div>We tell you everything we find, including the bad news.</div></div>
+  </div>
+</div></section>
+
+<div class="cta gut"><div class="wrap cta-grid" style="padding-block:clamp(36px,5vw,64px)">
+  <div>
+    <h2>Bring us your next <em>AI decision</em>.</h2>
+    <p class="body" style="color:var(--ink-2);max-width:620px">Whether you are weighing a single vendor or trying to get your arms around AI across your whole health system, we would be glad to talk it through. This is a new service for Regenstrief, and our earliest partners will help shape how it grows.</p>
+  </div>
+  <div class="contact">
+    <div class="who">Office of Strategic Innovation (OSI)</div>
+    <div class="role">Regenstrief Institute</div>
+    <div class="mono" style="font-size:15px">regenstrief.org/contact</div>
+    <a class="btn" href="https://www.regenstrief.org/contact/">Start a conversation</a>
+  </div>
+</div></div>
+
+<footer class="gut"><div class="wrap">
+  <div style="font-weight:600;color:var(--ink-2)">Sources</div>
+  <ol>
+    <li><a href="https://scilit.net/publications/b24c4699794367b6df2236a32d4d7479">McDonald CJ. Protocol-based computer reminders. NEJM 1976;295:1351-5.</a></li>
+    <li><a href="https://researchhub.com/paper/7597600/physician-inpatient-order-writing-on-microcomputer-workstations">Tierney WM et al. Physician inpatient order writing on microcomputer workstations. JAMA 1993;269:379-83.</a></li>
+    <li><a href="https://webarchive.library.unt.edu/eot2008/20081105094602/http:/www.ahrq.gov/research/nov01/1101RA13.htm">Dexter PR et al. A computerized reminder system for preventive care in hospitalized patients. NEJM 2001;345:965-70.</a></li>
+    <li><a href="https://amednews.com/article/20060515/business/305159994/6/">Chaudhry B et al. Systematic review: impact of health IT. Ann Intern Med 2006;144:742-52 (coverage).</a></li>
+    <li><a href="https://aiweekly.co/node/17253">Utah expands health AI sandbox, names six outside auditors. Oct 2026.</a></li>
+    <li><a href="https://scholarworks.indianapolis.iu.edu/items/61a9b6d6-2411-452b-87a8-4234f23ba191">Finnell JT, Overhage JM, Grannis S. All health care is not local. AMIA 2011.</a></li>
+    <li><a href="https://lhncbc.nlm.nih.gov/personnel/clem-mcdonald">NLM: Clement J. McDonald, RMRS and INPC.</a></li>
+    <li><a href="https://loinc.org/about/">Regenstrief Institute: About LOINC and federal EHR certification standards (2010).</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/25022724/">Carroll AE et al. Use of a computerized decision aid for developmental surveillance and screening: a randomized clinical trial. JAMA Pediatr 2014;168:814-21.</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/30772150/">Vest JR et al. Impact of risk stratification on referrals and uptake of wraparound services: a stepped-wedge trial. Am J Prev Med 2019;56:e125-33.</a></li>
+    <li><a href="./measures/">Evaluating Ambient Clinical Intelligence: a structured evidence review (2026).</a></li>
+  </ol>
+  <div class="note">Early concept draft for discussion with health system leaders. Not a formal offer of services. © 2026 Regenstrief Institute, Inc.</div>
+</div></footer>
 </body>
 </html>
